@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace InstaConnect.Messages.Data.Migrations
 {
     [DbContext(typeof(MessagesContext))]
-    [Migration("20240611143752_Initial")]
+    [Migration("20240613124706_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
