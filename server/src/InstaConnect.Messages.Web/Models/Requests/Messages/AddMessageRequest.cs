@@ -1,6 +1,6 @@
 ﻿namespace InstaConnect.Messages.Web.Models.Requests.Messages;
 
-public class AddMessageRequestModel
+public class AddMessageRequest
 {
     public string ReceiverId { get; set; }
 

@@ -7,14 +7,15 @@ using InstaConnect.Messages.Business.Queries.Messages.GetAllMessages;
 using InstaConnect.Messages.Data.Models.Entities;
 using InstaConnect.Messages.Data.Models.Filters;
 using InstaConnect.Shared.Business.Models.Requests;
+using InstaConnect.Shared.Business.Models.Responses;
 using InstaConnect.Shared.Business.Models.Users;
 using InstaConnect.Shared.Data.Models.Filters;
 
 namespace InstaConnect.Messages.Business.Profiles;
 
-public class MessagesProfile : Profile
+public class MessagesBusinessProfile : Profile
 {
-    public MessagesProfile()
+    public MessagesBusinessProfile()
     {
         // Messages
 
@@ -23,7 +24,9 @@ public class MessagesProfile : Profile
                  new MessageFilteredCollectionQuery
                  {
                      Expression = p => (src.SenderId == string.Empty || p.SenderId == src.SenderId) &&
+                                       (src.SenderName == string.Empty || p.SenderName == src.SenderName) &&
                                        (src.ReceiverId == string.Empty || p.ReceiverId == src.ReceiverId) &&
+                                       (src.ReceiverName == string.Empty || p.ReceiverName == src.ReceiverName) &&
                                        (src.Content == string.Empty || p.Content.Contains(src.Content))
                  });
 
@@ -31,12 +34,18 @@ public class MessagesProfile : Profile
 
         CreateMap<AddMessageCommand, GetUserByIdRequest>();
 
-        CreateMap<CurrentUserDetails, Message>();
+        CreateMap<CurrentUserDetails, Message>()
+            .ForMember(dest => dest.SenderId, opt => opt.MapFrom(src => src.Id))
+            .ForMember(dest => dest.SenderName, opt => opt.MapFrom(src => src.UserName));
+
+        CreateMap<GetUserByIdResponse, Message>()
+            .ForMember(dest => dest.ReceiverId, opt => opt.MapFrom(src => src.Id))
+            .ForMember(dest => dest.ReceiverName, opt => opt.MapFrom(src => src.UserName));
 
         CreateMap<AddMessageCommand, Message>();
 
         CreateMap<UpdateMessageCommand, Message>();
 
-        CreateMap<Message, MessageViewDTO>();
+        CreateMap<Message, MessageViewModel>();
     }
 }
