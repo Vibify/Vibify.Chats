@@ -3,10 +3,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace InstaConnect.Messages.Web.Read.Models.Requests.Messages;
 
-public class GetMessageCollectionRequest : CollectionRequest
+public class GetAllFilteredMessagesRequest : CollectionRequest
 {
-    [FromQuery(Name = "senderName")]
-    public string SenderName { get; set; } = string.Empty;
+    [FromQuery(Name = "receiverId")]
+    public string ReceiverId { get; set; } = string.Empty;
 
     [FromQuery(Name = "receiverName")]
     public string ReceiverName { get; set; } = string.Empty;
