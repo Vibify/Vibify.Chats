@@ -113,7 +113,7 @@ public class DeleteMessageCommandHandlerUnitTests : BaseMessageUnitTest
         // Assert
         await EventPublisher
             .Received(1)
-            .Publish(Arg.Is<MessageDeletedEvent>(m => m.Id == MessageUnitTestConfigurations.EXISTING_MESSAGE_ID),
+            .PublishAsync(Arg.Is<MessageDeletedEvent>(m => m.Id == MessageUnitTestConfigurations.EXISTING_MESSAGE_ID),
                      CancellationToken);
     }
 
