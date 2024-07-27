@@ -1,5 +1,5 @@
 ﻿namespace InstaConnect.Messages.Business.Models;
 
-public record MessageWriteViewModel(string Id)
+public record MessageCommandViewModel(string Id)
 {
 }

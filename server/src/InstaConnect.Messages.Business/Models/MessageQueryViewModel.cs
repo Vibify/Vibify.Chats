@@ -1,6 +1,6 @@
 ﻿namespace InstaConnect.Messages.Business.Models;
 
-public record MessageReadViewModel(
+public record MessageQueryViewModel(
     string Id,
     string SenderId,
     string SenderName,
