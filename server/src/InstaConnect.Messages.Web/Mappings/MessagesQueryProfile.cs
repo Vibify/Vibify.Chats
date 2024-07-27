@@ -1,7 +1,4 @@
 ﻿using AutoMapper;
-using InstaConnect.Messages.Business.Commands.Messages.AddMessage;
-using InstaConnect.Messages.Business.Commands.Messages.DeleteMessage;
-using InstaConnect.Messages.Business.Commands.Messages.UpdateMessage;
 using InstaConnect.Messages.Business.Models;
 using InstaConnect.Messages.Business.Queries.Messages.GetAllFilteredMessages;
 using InstaConnect.Messages.Business.Queries.Messages.GetMessageById;
@@ -11,33 +8,10 @@ using InstaConnect.Shared.Web.Models.Users;
 
 namespace InstaConnect.Messages.Web.Profiles;
 
-internal class MessagesWebProfile : Profile
+internal class MessagesQueryProfile : Profile
 {
-    public MessagesWebProfile()
+    public MessagesQueryProfile()
     {
-        // Write Messages
-
-        CreateMap<(CurrentUserModel, AddMessageRequest), AddMessageCommand>()
-            .ConstructUsing(src => new(
-                src.Item1.Id, 
-                src.Item2.AddMessageBindingModel.ReceiverId, 
-                src.Item2.AddMessageBindingModel.Content));
-
-        CreateMap<(CurrentUserModel, UpdateMessageRequest), UpdateMessageCommand>()
-            .ConstructUsing(src => new(
-                src.Item2.Id,
-                src.Item2.UpdateMessageBindingModel.Content,
-                src.Item1.Id));
-
-        CreateMap<(CurrentUserModel, DeleteMessageRequest), DeleteMessageCommand>()
-            .ConstructUsing(src => new(
-                src.Item2.Id,
-                src.Item1.Id));
-
-        CreateMap<MessageWriteViewModel, MessageWriteViewResponse>();
-
-        // Read Messages
-
         CreateMap<(CurrentUserModel, GetAllFilteredMessagesRequest), GetAllFilteredMessagesQuery>()
             .ForMember(dest => dest.CurrentUserId, opt => opt.MapFrom(src => src.Item1.Id))
             .ForMember(dest => dest.ReceiverId, opt => opt.MapFrom(src => src.Item2.ReceiverId))
@@ -54,6 +28,6 @@ internal class MessagesWebProfile : Profile
 
         CreateMap<MessagePaginationCollectionModel, MessagePaginationCollectionResponse>();
 
-        CreateMap<MessageReadViewModel, MessageReadViewResponse>();
+        CreateMap<MessageQueryViewModel, MessageReadViewResponse>();
     }
 }
