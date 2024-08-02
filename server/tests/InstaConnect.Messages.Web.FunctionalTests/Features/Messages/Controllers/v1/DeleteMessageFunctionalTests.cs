@@ -1,23 +1,21 @@
 ﻿using System.Net;
-using System.Net.Http.Json;
 using System.Security.Claims;
 using Bogus;
 using FluentAssertions;
 using InstaConnect.Messages.Business.Features.Messages.Utilities;
-using InstaConnect.Messages.Web.Features.Messages.Models.Responses;
 using InstaConnect.Messages.Web.FunctionalTests.Utilities;
 
-namespace InstaConnect.Messages.Web.FunctionalTests.Features.Messages.Controllers;
+namespace InstaConnect.Messages.Web.FunctionalTests.Features.Messages.Controllers.v1;
 
-public class GetByIdFunctionalTests : BaseMessageFunctionalTest
+public class DeleteMessageFunctionalTests : BaseMessageFunctionalTest
 {
-    public GetByIdFunctionalTests(FunctionalTestWebAppFactory functionalTestWebAppFactory) : base(functionalTestWebAppFactory)
+    public DeleteMessageFunctionalTests(FunctionalTestWebAppFactory functionalTestWebAppFactory) : base(functionalTestWebAppFactory)
     {
 
     }
 
     [Fact]
-    public async Task GetByIdAsync_ShouldReturnUnauthorizedResponse_WhenUserIsUnauthorized()
+    public async Task DeleteAsync_ShouldReturnUnauthorizedResponse_WhenUserIsUnauthorized()
     {
         // Arrange
         var existingSenderId = await CreateUserAsync(CancellationToken);
@@ -25,7 +23,7 @@ public class GetByIdFunctionalTests : BaseMessageFunctionalTest
         var existingMessageId = await CreateMessageAsync(existingSenderId, existingReceiverId, CancellationToken);
 
         // Act
-        var response = await HttpClient.GetAsync(GetIdRoute(existingMessageId), CancellationToken);
+        var response = await HttpClient.DeleteAsync(GetIdRoute(existingMessageId), CancellationToken);
 
         // Assert
         response.Should().Match<HttpResponseMessage>(m => m.StatusCode == HttpStatusCode.Unauthorized);
@@ -34,7 +32,7 @@ public class GetByIdFunctionalTests : BaseMessageFunctionalTest
     [Theory]
     [InlineData(MessageBusinessConfigurations.ID_MIN_LENGTH - 1)]
     [InlineData(MessageBusinessConfigurations.ID_MAX_LENGTH + 1)]
-    public async Task GetByIdAsync_ShouldReturnBadRequestResponse_WhenIdLengthIsInvalid(int length)
+    public async Task DeleteAsync_ShouldReturnBadRequestResponse_WhenIdIsInvalid(int length)
     {
         // Arrange
         var existingSenderId = await CreateUserAsync(CancellationToken);
@@ -45,14 +43,14 @@ public class GetByIdFunctionalTests : BaseMessageFunctionalTest
 
         // Act
         HttpClient.SetFakeJwtBearerToken(ValidJwtConfig);
-        var response = await HttpClient.GetAsync(GetIdRoute(Faker.Random.AlphaNumeric(length)), CancellationToken);
+        var response = await HttpClient.DeleteAsync(GetIdRoute(Faker.Random.AlphaNumeric(length)), CancellationToken);
 
         // Assert
         response.Should().Match<HttpResponseMessage>(m => m.StatusCode == HttpStatusCode.BadRequest);
     }
 
     [Fact]
-    public async Task GetByIdAsync_ShouldReturnBadRequestResponse_WhenCurrentUserIsNull()
+    public async Task DeleteAsync_ShouldReturnBadRequestResponse_WhenCurrentUserIdIsNull()
     {
         // Arrange
         var existingSenderId = await CreateUserAsync(CancellationToken);
@@ -63,7 +61,7 @@ public class GetByIdFunctionalTests : BaseMessageFunctionalTest
 
         // Act
         HttpClient.SetFakeJwtBearerToken(ValidJwtConfig);
-        var response = await HttpClient.GetAsync(GetIdRoute(existingMessageId), CancellationToken);
+        var response = await HttpClient.DeleteAsync(GetIdRoute(existingMessageId), CancellationToken);
 
         // Assert
         response.Should().Match<HttpResponseMessage>(m => m.StatusCode == HttpStatusCode.BadRequest);
@@ -73,7 +71,7 @@ public class GetByIdFunctionalTests : BaseMessageFunctionalTest
     [InlineData(default(int))]
     [InlineData(MessageBusinessConfigurations.CURRENT_USER_ID_MIN_LENGTH - 1)]
     [InlineData(MessageBusinessConfigurations.CURRENT_USER_ID_MAX_LENGTH + 1)]
-    public async Task GetByIdAsync_ShouldReturnBadRequestResponse_WhenCurrentUserIdLengthIsInvalid(int length)
+    public async Task DeleteAsync_ShouldReturnBadRequestResponse_WhenCurrentUserIdLengthIsInvalid(int length)
     {
         // Arrange
         var existingSenderId = await CreateUserAsync(CancellationToken);
@@ -84,15 +82,14 @@ public class GetByIdFunctionalTests : BaseMessageFunctionalTest
 
         // Act
         HttpClient.SetFakeJwtBearerToken(ValidJwtConfig);
-        var response = await HttpClient.GetAsync(GetIdRoute(existingMessageId), CancellationToken);
+        var response = await HttpClient.DeleteAsync(GetIdRoute(existingMessageId), CancellationToken);
 
         // Assert
         response.Should().Match<HttpResponseMessage>(m => m.StatusCode == HttpStatusCode.BadRequest);
     }
 
-
     [Fact]
-    public async Task GetByIdAsync_ShouldReturnNotFoundResponse_WhenIdIsInvalid()
+    public async Task DeleteAsync_ShouldReturnNotFoundResponse_WhenIdIsInvalid()
     {
         // Arrange
         var existingSenderId = await CreateUserAsync(CancellationToken);
@@ -103,14 +100,14 @@ public class GetByIdFunctionalTests : BaseMessageFunctionalTest
 
         // Act
         HttpClient.SetFakeJwtBearerToken(ValidJwtConfig);
-        var response = await HttpClient.GetAsync(GetIdRoute(InvalidId), CancellationToken);
+        var response = await HttpClient.DeleteAsync(GetIdRoute(InvalidId), CancellationToken);
 
         // Assert
         response.Should().Match<HttpResponseMessage>(m => m.StatusCode == HttpStatusCode.NotFound);
     }
 
     [Fact]
-    public async Task GetByIdAsync_ShouldReturnNotFoundResponse_WhenIdCurrentUserIdDoesNotOwnMessage()
+    public async Task DeleteAsync_ShouldReturnForbiddenResponse_WhenCurrentUserIdDoesNotOwnTheMessageIdInvalid()
     {
         // Arrange
         var existingSenderId = await CreateUserAsync(CancellationToken);
@@ -122,14 +119,14 @@ public class GetByIdFunctionalTests : BaseMessageFunctionalTest
 
         // Act
         HttpClient.SetFakeJwtBearerToken(ValidJwtConfig);
-        var response = await HttpClient.GetAsync(GetIdRoute(existingMessageId), CancellationToken);
+        var response = await HttpClient.DeleteAsync(GetIdRoute(existingMessageId), CancellationToken);
 
         // Assert
         response.Should().Match<HttpResponseMessage>(m => m.StatusCode == HttpStatusCode.Forbidden);
     }
 
     [Fact]
-    public async Task GetByIdAsync_ShouldReturnOkResponse_WhenRequestIsValid()
+    public async Task DeleteAsync_ShouldReturnNoContentResponse_WhenRequestIsValid()
     {
         // Arrange
         var existingSenderId = await CreateUserAsync(CancellationToken);
@@ -140,14 +137,14 @@ public class GetByIdFunctionalTests : BaseMessageFunctionalTest
 
         // Act
         HttpClient.SetFakeJwtBearerToken(ValidJwtConfig);
-        var response = await HttpClient.GetAsync(GetIdRoute(existingMessageId), CancellationToken);
+        var response = await HttpClient.DeleteAsync(GetIdRoute(existingMessageId), CancellationToken);
 
         // Assert
-        response.Should().Match<HttpResponseMessage>(m => m.StatusCode == HttpStatusCode.OK);
+        response.Should().Match<HttpResponseMessage>(m => m.StatusCode == HttpStatusCode.NoContent);
     }
 
     [Fact]
-    public async Task GetByIdAsync_ShouldReturnMessageViewResponse_WhenRequestIsValid()
+    public async Task DeleteAsync_ShouldDeleteMessage_WhenRequestIsValid()
     {
         // Arrange
         var existingSenderId = await CreateUserAsync(CancellationToken);
@@ -158,22 +155,13 @@ public class GetByIdFunctionalTests : BaseMessageFunctionalTest
 
         // Act
         HttpClient.SetFakeJwtBearerToken(ValidJwtConfig);
-        var response = await HttpClient.GetAsync(GetIdRoute(existingMessageId), CancellationToken);
+        await HttpClient.DeleteAsync(GetIdRoute(existingMessageId), CancellationToken);
 
-        var messageViewResponse = await response
-            .Content
-            .ReadFromJsonAsync<MessageQueryViewResponse>();
+        var message = await MessageWriteRepository.GetByIdAsync(existingMessageId, CancellationToken);
 
         // Assert
-        messageViewResponse
+        message
             .Should()
-            .Match<MessageQueryViewResponse>(m => m.Id == existingMessageId &&
-                                 m.Content == ValidContent &&
-                                 m.SenderId == existingSenderId &&
-                                 m.SenderName == ValidUserName &&
-                                 m.SenderProfileImage == ValidUserProfileImage &&
-                                 m.ReceiverId == existingReceiverId &&
-                                 m.ReceiverName == ValidUserName &&
-                                 m.ReceiverProfileImage == ValidUserProfileImage);
+            .BeNull();
     }
 }

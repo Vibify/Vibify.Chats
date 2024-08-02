@@ -13,7 +13,7 @@ using InstaConnect.Messages.Web.UnitTests.Utilities;
 using Microsoft.AspNetCore.Mvc;
 using NSubstitute;
 
-namespace InstaConnect.Messages.Web.UnitTests.Features.Messages.Controllers;
+namespace InstaConnect.Messages.Web.UnitTests.Features.Messages.Controllers.v1;
 public class MessageControllerUnitTests : BaseMessageUnitTest
 {
     private readonly MessageController _messageController;

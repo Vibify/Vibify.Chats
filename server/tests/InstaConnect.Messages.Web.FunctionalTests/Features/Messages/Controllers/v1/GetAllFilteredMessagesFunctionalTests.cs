@@ -10,11 +10,11 @@ using InstaConnect.Shared.Business.Utilities;
 using InstaConnect.Shared.Data.Models.Enums;
 using MassTransit.Testing;
 
-namespace InstaConnect.Messages.Web.FunctionalTests.Features.Messages.Controllers;
+namespace InstaConnect.Messages.Web.FunctionalTests.Features.Messages.Controllers.v1;
 
-public class GetAllFilteredFunctionalTests : BaseMessageFunctionalTest
+public class GetAllFilteredMessagesFunctionalTests : BaseMessageFunctionalTest
 {
-    public GetAllFilteredFunctionalTests(FunctionalTestWebAppFactory functionalTestWebAppFactory) : base(functionalTestWebAppFactory)
+    public GetAllFilteredMessagesFunctionalTests(FunctionalTestWebAppFactory functionalTestWebAppFactory) : base(functionalTestWebAppFactory)
     {
 
     }
@@ -304,19 +304,12 @@ public class GetAllFilteredFunctionalTests : BaseMessageFunctionalTest
         var existingSenderId = await CreateUserAsync(CancellationToken);
         var existingReceiverId = await CreateUserAsync(CancellationToken);
         var existingMessageId = await CreateMessageAsync(existingSenderId, existingReceiverId, CancellationToken);
-        var route = GetApiRoute(
-            existingReceiverId,
-            ValidUserName,
-            ValidSortOrderProperty,
-            ValidSortPropertyName,
-            ValidPageValue,
-            ValidPageSizeValue);
 
         ValidJwtConfig[ClaimTypes.NameIdentifier] = existingSenderId;
 
         // Act
         HttpClient.SetFakeJwtBearerToken(ValidJwtConfig);
-        var response = await HttpClient.GetAsync(route, CancellationToken);
+        var response = await HttpClient.GetAsync($"{ApiRoute}/filtered", CancellationToken);
 
         var messagePaginationCollectionResponse = await response
             .Content

@@ -7,7 +7,7 @@ using MassTransit;
 using Microsoft.Extensions.DependencyInjection;
 using NSubstitute;
 
-namespace InstaConnect.Messages.Business.IntegrationTests.Features.Users.Consumers.Users;
+namespace InstaConnect.Messages.Business.IntegrationTests.Features.Users.Consumers;
 
 public class UserDeletedEventConsumerIntegrationTests : BaseMessageIntegrationTest
 {
