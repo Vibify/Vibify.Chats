@@ -5,7 +5,7 @@ using InstaConnect.Shared.Business.Contracts.Users;
 using MassTransit;
 using NSubstitute;
 
-namespace InstaConnect.Messages.Business.UnitTests.Features.Users.Consumers.Users;
+namespace InstaConnect.Messages.Business.UnitTests.Features.Users.Consumers;
 
 public class UserDeletedEventConsumerUnitTests : BaseMessageUnitTest
 {

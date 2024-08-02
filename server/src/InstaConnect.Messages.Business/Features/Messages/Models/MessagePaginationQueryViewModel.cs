@@ -2,7 +2,7 @@
 
 namespace InstaConnect.Messages.Business.Features.Messages.Models;
 
-public record MessagePaginationCollectionModel(
+public record MessagePaginationQueryViewModel(
     ICollection<MessageQueryViewModel> Items,
     int Page,
     int PageSize,

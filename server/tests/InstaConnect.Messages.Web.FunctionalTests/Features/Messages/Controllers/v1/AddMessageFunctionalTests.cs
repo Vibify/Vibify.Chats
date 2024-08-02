@@ -9,7 +9,7 @@ using InstaConnect.Messages.Web.Features.Messages.Models.Binding;
 using InstaConnect.Messages.Web.Features.Messages.Models.Responses;
 using InstaConnect.Messages.Web.FunctionalTests.Utilities;
 
-namespace InstaConnect.Messages.Web.FunctionalTests.Features.Messages.Controllers;
+namespace InstaConnect.Messages.Web.FunctionalTests.Features.Messages.Controllers.v1;
 
 public class AddMessageFunctionalTests : BaseMessageFunctionalTest
 {

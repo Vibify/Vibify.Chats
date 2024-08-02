@@ -5,62 +5,62 @@ using InstaConnect.Shared.Business.Contracts.Users;
 using MassTransit;
 using NSubstitute;
 
-namespace InstaConnect.Messages.Business.UnitTests.Features.Users.Consumers.Users;
+namespace InstaConnect.Messages.Business.UnitTests.Features.Users.Consumers;
 
-public class UserUpdatedEventConsumerUnitTests : BaseMessageUnitTest
+public class UserCreatedEventConsumerUnitTests : BaseMessageUnitTest
 {
-    private readonly UserUpdatedEventConsumer _userUpdatedEventConsumer;
-    private readonly ConsumeContext<UserUpdatedEvent> _userUpdatedEventConsumeContext;
+    private readonly UserCreatedEventConsumer _userCreatedEventConsumer;
+    private readonly ConsumeContext<UserCreatedEvent> _userCreatedEventConsumeContext;
 
-    public UserUpdatedEventConsumerUnitTests()
+    public UserCreatedEventConsumerUnitTests()
     {
-        _userUpdatedEventConsumer = new(
+        _userCreatedEventConsumer = new(
             UnitOfWork,
             InstaConnectMapper,
             UserWriteRepository);
 
-        _userUpdatedEventConsumeContext = Substitute.For<ConsumeContext<UserUpdatedEvent>>();
+        _userCreatedEventConsumeContext = Substitute.For<ConsumeContext<UserCreatedEvent>>();
     }
 
     [Fact]
-    public async Task Consume_ShouldCallGetUserByIdAsyncMethod_WhenUserIdIsInvalid()
+    public async Task Consume_ShouldCallGetByIdAsyncMethod_WhenUserIdIsInvalid()
     {
         // Arrange
-        var userUpdatedEvent = new UserUpdatedEvent(
-            InvalidUserId,
+        var userCreatedEvent = new UserCreatedEvent(
+            ValidCurrentUserId,
             ValidUserName,
             ValidUserEmail,
             ValidUserFirstName,
             ValidUserLastName,
             ValidUserProfileImage);
 
-        _userUpdatedEventConsumeContext.Message.Returns(userUpdatedEvent);
+        _userCreatedEventConsumeContext.Message.Returns(userCreatedEvent);
 
         // Act
-        await _userUpdatedEventConsumer.Consume(_userUpdatedEventConsumeContext);
+        await _userCreatedEventConsumer.Consume(_userCreatedEventConsumeContext);
 
         // Assert
         await UserWriteRepository
             .Received(1)
-            .GetByIdAsync(InvalidUserId, CancellationToken);
+            .GetByIdAsync(ValidCurrentUserId, CancellationToken);
     }
 
     [Fact]
     public async Task Consume_ShouldNotAddMethod_WhenUserIdIsInvalid()
     {
         // Arrange
-        var userUpdatedEvent = new UserUpdatedEvent(
-            InvalidUserId,
+        var userCreatedEvent = new UserCreatedEvent(
+            ValidCurrentUserId,
             ValidUserName,
             ValidUserEmail,
             ValidUserFirstName,
             ValidUserLastName,
             ValidUserProfileImage);
 
-        _userUpdatedEventConsumeContext.Message.Returns(userUpdatedEvent);
+        _userCreatedEventConsumeContext.Message.Returns(userCreatedEvent);
 
         // Act
-        await _userUpdatedEventConsumer.Consume(_userUpdatedEventConsumeContext);
+        await _userCreatedEventConsumer.Consume(_userCreatedEventConsumeContext);
 
         // Assert
         UserWriteRepository
@@ -72,18 +72,18 @@ public class UserUpdatedEventConsumerUnitTests : BaseMessageUnitTest
     public async Task Consume_ShouldNotCallSaveChangesAsync_WhenUserIdIsInvalid()
     {
         // Arrange
-        var userUpdatedEvent = new UserUpdatedEvent(
-            InvalidUserId,
+        var userCreatedEvent = new UserCreatedEvent(
+            ValidCurrentUserId,
             ValidUserName,
             ValidUserEmail,
             ValidUserFirstName,
             ValidUserLastName,
             ValidUserProfileImage);
 
-        _userUpdatedEventConsumeContext.Message.Returns(userUpdatedEvent);
+        _userCreatedEventConsumeContext.Message.Returns(userCreatedEvent);
 
         // Act
-        await _userUpdatedEventConsumer.Consume(_userUpdatedEventConsumeContext);
+        await _userCreatedEventConsumer.Consume(_userCreatedEventConsumeContext);
 
         // Assert
         await UnitOfWork
@@ -92,52 +92,52 @@ public class UserUpdatedEventConsumerUnitTests : BaseMessageUnitTest
     }
 
     [Fact]
-    public async Task Consume_ShouldGetUserById_WhenUserUpdatedEventIsValid()
+    public async Task Consume_ShouldGetById_WhenUserDeletedEventIsValid()
     {
         // Arrange
-        var userUpdatedEvent = new UserUpdatedEvent(
-            ValidCurrentUserId,
+        var userCreatedEvent = new UserCreatedEvent(
+            InvalidUserId,
             ValidUserName,
             ValidUserEmail,
             ValidUserFirstName,
             ValidUserLastName,
             ValidUserProfileImage);
 
-        _userUpdatedEventConsumeContext.Message.Returns(userUpdatedEvent);
+        _userCreatedEventConsumeContext.Message.Returns(userCreatedEvent);
 
         // Act
-        await _userUpdatedEventConsumer.Consume(_userUpdatedEventConsumeContext);
+        await _userCreatedEventConsumer.Consume(_userCreatedEventConsumeContext);
 
         // Assert
         await UserWriteRepository
             .Received(1)
-            .GetByIdAsync(ValidCurrentUserId, CancellationToken);
+            .GetByIdAsync(InvalidUserId, CancellationToken);
     }
 
     [Fact]
-    public async Task Consume_ShouldUpdateUserToRepository_WhenUserUpdatedEventIsValid()
+    public async Task Consume_ShouldAddUserToRepository_WhenUserDeletedEventIsValid()
     {
         // Arrange
-        var userUpdatedEvent = new UserUpdatedEvent(
-            ValidCurrentUserId,
+        var userCreatedEvent = new UserCreatedEvent(
+            InvalidUserId,
             ValidUserName,
             ValidUserEmail,
             ValidUserFirstName,
             ValidUserLastName,
             ValidUserProfileImage);
 
-        _userUpdatedEventConsumeContext.Message.Returns(userUpdatedEvent);
+        _userCreatedEventConsumeContext.Message.Returns(userCreatedEvent);
 
         // Act
-        await _userUpdatedEventConsumer.Consume(_userUpdatedEventConsumeContext);
+        await _userCreatedEventConsumer.Consume(_userCreatedEventConsumeContext);
 
         // Assert
         UserWriteRepository
             .Received(1)
-            .Update(Arg.Is<User>(m => m.Id == ValidCurrentUserId &&
+            .Add(Arg.Is<User>(m => m.Id == InvalidUserId &&
+                                   m.UserName == ValidUserName &&
                                    m.FirstName == ValidUserFirstName &&
                                    m.LastName == ValidUserLastName &&
-                                   m.UserName == ValidUserName &&
                                    m.Email == ValidUserEmail &&
                                    m.ProfileImage == ValidUserProfileImage));
     }
@@ -146,18 +146,18 @@ public class UserUpdatedEventConsumerUnitTests : BaseMessageUnitTest
     public async Task Consume_ShouldCallSaveChangesAsync_WhenUserDeletedEventIsValid()
     {
         // Arrange
-        var userUpdatedEvent = new UserUpdatedEvent(
-            ValidCurrentUserId,
+        var userCreatedEvent = new UserCreatedEvent(
+            InvalidUserId,
             ValidUserName,
             ValidUserEmail,
             ValidUserFirstName,
             ValidUserLastName,
             ValidUserProfileImage);
 
-        _userUpdatedEventConsumeContext.Message.Returns(userUpdatedEvent);
+        _userCreatedEventConsumeContext.Message.Returns(userCreatedEvent);
 
         // Act
-        await _userUpdatedEventConsumer.Consume(_userUpdatedEventConsumeContext);
+        await _userCreatedEventConsumer.Consume(_userCreatedEventConsumeContext);
 
         // Assert
         await UnitOfWork
