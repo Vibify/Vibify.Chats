@@ -1,4 +1,4 @@
-﻿namespace InstaConnect.Messages.Business.Features.Messages.Utilities;
+﻿namespace InstaConnect.Messages.Common.Features.Messages.Utilities;
 
 public class MessageBusinessConfigurations
 {
