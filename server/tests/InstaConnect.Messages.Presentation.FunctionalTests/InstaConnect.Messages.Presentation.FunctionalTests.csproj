@@ -24,8 +24,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\..\src\Services\Messages\InstaConnect.Messages.Common\InstaConnect.Messages.Common.csproj" />
-    <ProjectReference Include="..\..\..\..\src\Services\Messages\InstaConnect.Messages.Web\InstaConnect.Messages.Web.csproj" />
-    <ProjectReference Include="..\..\Shared\InstaConnect.Shared.Web.UnitTests\InstaConnect.Shared.Web.UnitTests.csproj" />
+    <ProjectReference Include="..\..\..\..\src\Services\Messages\InstaConnect.Messages.Presentation\InstaConnect.Messages.Presentation.csproj" />
+    <ProjectReference Include="..\..\Shared\InstaConnect.Shared.Presentation.FunctionalTests\InstaConnect.Shared.Presentation.FunctionalTests.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -7,8 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Shared\InstaConnect.Shared.Data\InstaConnect.Shared.Data.csproj" />
-    <ProjectReference Include="..\InstaConnect.Messages.Common\InstaConnect.Messages.Common.csproj" />
+    <ProjectReference Include="..\InstaConnect.Messages.Application\InstaConnect.Messages.Application.csproj" />
   </ItemGroup>
 
 </Project>
