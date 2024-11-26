@@ -1,4 +1,5 @@
-﻿using InstaConnect.Messages.Data.Features.Users.Abstract;
+﻿using InstaConnect.Messages.Business.Features.Messages.Abstractions;
+using InstaConnect.Messages.Data.Features.Users.Abstract;
 using InstaConnect.Messages.Data.Features.Users.Repositories;
 using Microsoft.Extensions.DependencyInjection;
 
