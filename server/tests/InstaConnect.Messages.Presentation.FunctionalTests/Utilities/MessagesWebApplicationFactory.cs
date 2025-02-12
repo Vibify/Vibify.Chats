@@ -9,11 +9,11 @@ using Testcontainers.MsSql;
 
 namespace InstaConnect.Messages.Presentation.FunctionalTests.Utilities;
 
-public class FunctionalTestWebAppFactory : WebApplicationFactory<Program>, IAsyncLifetime
+public class MessagesWebApplicationFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
     private readonly MsSqlContainer _msSqlContainer;
 
-    public FunctionalTestWebAppFactory()
+    public MessagesWebApplicationFactory()
     {
         _msSqlContainer = new MsSqlBuilder()
         .WithImage("mcr.microsoft.com/mssql/server:2022-latest")
