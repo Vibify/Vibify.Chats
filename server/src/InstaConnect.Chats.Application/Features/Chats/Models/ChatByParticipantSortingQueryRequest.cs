@@ -2,6 +2,6 @@
 
 namespace InstaConnect.Chats.Application.Features.Chats.Models;
 
-public record ChatByParticipantQuerySorting(
+public record ChatByParticipantSortingQueryRequest(
     CommonSortOrder Order,
     ChatByParticipantSortProperty Property);

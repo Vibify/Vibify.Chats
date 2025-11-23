@@ -1,5 +1,3 @@
 ﻿namespace InstaConnect.Chats.Application.Features.ChatMessages.Models;
 
-public record ChatMessageQueryPagination(
-    int Page,
-    int PageSize);
+public record ChatMessageIdPayload(ChatIdPayload Id, string MessageId);

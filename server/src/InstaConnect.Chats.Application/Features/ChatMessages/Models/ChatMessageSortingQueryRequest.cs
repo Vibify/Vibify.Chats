@@ -2,6 +2,6 @@
 
 namespace InstaConnect.Chats.Application.Features.ChatMessages.Models;
 
-public record ChatMessageQuerySorting(
+public record ChatMessageSortingQueryRequest(
     CommonSortOrder Order,
     ChatMessageSortProperty Property);
