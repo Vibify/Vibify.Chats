@@ -6,5 +6,5 @@ public class ByChatByParticipantTwoNameSortProperty : IChatByParticipantSortProp
 {
     public ChatByParticipantSortProperty SortProperty => ChatByParticipantSortProperty.ByParticipantName;
 
-    public Expression<Func<Chat, object>> Property => p => p.ParticipantTwo!.Name;
+    public Expression<Func<Chat, object>> Property => p => p.ParticipantTwo!.Name.Value;
 }
