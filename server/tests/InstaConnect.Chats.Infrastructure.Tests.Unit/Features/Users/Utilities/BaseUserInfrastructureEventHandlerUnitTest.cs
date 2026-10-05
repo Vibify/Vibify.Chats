@@ -4,13 +4,13 @@ using InstaConnect.Chats.Infrastructure.Features.Common.Extensions;
 
 namespace InstaConnect.Chats.Infrastructure.Tests.Unit.Features.Users.Utilities;
 
-public abstract class BaseUserPresentationCommandUnitTest : BaseUserTest
+public abstract class BaseUserInfrastructureEventHandlerUnitTest : BaseUserTest
 {
 	protected IApplicationSender Sender { get; }
 
 	protected IApplicationMapper Mapper { get; }
 
-	protected BaseUserPresentationCommandUnitTest()
+	protected BaseUserInfrastructureEventHandlerUnitTest()
 	{
 		Sender = MockFactory.CreateApplicationSender();
 		Mapper = MockFactory.CreateMapper(ChatsInfrastructureReference.Assembly);
