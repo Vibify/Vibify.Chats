@@ -1,10 +1,10 @@
 using InstaConnect.Chats.Tests.Features.ChatMessageImages.Utilities;
 
-namespace InstaConnect.Chats.Tests.Features.Common.Utilities;
+namespace InstaConnect.Chats.Tests.Features.ChatMessages.Utilities;
 
-public abstract class BaseChatsWebQueryTest : BaseChatsWebTest
+public abstract class BaseChatMessageWebQueryTest : BaseChatMessageWebTest
 {
-	protected BaseChatsWebQueryTest(ChatsWebApplicationFactory webApplicationFactory)
+	protected BaseChatMessageWebQueryTest(ChatsWebApplicationFactory webApplicationFactory)
 		: base(webApplicationFactory)
 	{
 	}
@@ -14,6 +14,7 @@ public abstract class BaseChatsWebQueryTest : BaseChatsWebTest
 		await ServiceScope.AddRangeAsync(ParticipantOnes, CancellationToken);
 		await ServiceScope.AddRangeAsync(ParticipantTwos, CancellationToken);
 		await ServiceScope.AddRangeAsync(Chats, CancellationToken);
+		await ServiceScope.AddRangeAsync(InvertedChats, CancellationToken);
 		await ServiceScope.AddRangeAsync(ChatMessages, CancellationToken);
 		await ServiceScope.AddRangeAsync(ChatMessageImages, CancellationToken);
 		await OnInitializeAsync();
