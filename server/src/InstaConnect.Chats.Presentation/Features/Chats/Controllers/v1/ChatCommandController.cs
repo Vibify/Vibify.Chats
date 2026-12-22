@@ -33,11 +33,7 @@ public class ChatCommandController : ApiController
 		var commandRequest = _mapper.Map<AddChatCommandRequest>(request);
 		var commandResponse = await _sender.SendAsync(commandRequest, cancellationToken);
 		var response = _mapper.Map<AddChatApiResponse>(commandResponse);
-		var routeValuesResponse = _mapper.Map<AddChatRouteApiResponse>(response);
 
-		return CreatedAtRoute(
-			ChatRouteNames.GetCurrentById,
-			routeValuesResponse,
-			response);
+		return Created(response);
 	}
 }

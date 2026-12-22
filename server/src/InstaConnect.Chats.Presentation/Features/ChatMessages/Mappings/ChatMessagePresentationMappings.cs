@@ -96,10 +96,5 @@ internal class ChatMessagePresentationMappings : IRegister
 
 		config.NewConfig<HubCallerContext, TypingStartedNotificationRequest>()
 			.ConstructUsing(src => new(src.UserIdentifier!));
-
-		config.NewConfig<AddChatMessageApiResponse, AddChatMessageRouteApiResponse>()
-			.ConstructUsing(src => new(
-				src.Response.ParticipantTwoId,
-				src.Response.MessageId));
 	}
 }

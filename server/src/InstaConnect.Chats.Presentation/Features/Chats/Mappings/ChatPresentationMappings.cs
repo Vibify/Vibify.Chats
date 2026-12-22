@@ -63,8 +63,5 @@ internal class ChatPresentationMappings : IRegister
 				  src.HasNextPage,
 				  src.HasPreviousPage));
 
-
-		config.NewConfig<AddChatApiResponse, AddChatRouteApiResponse>()
-			.ConstructUsing(src => new(src.Response.ParticipantTwoId));
 	}
 }
