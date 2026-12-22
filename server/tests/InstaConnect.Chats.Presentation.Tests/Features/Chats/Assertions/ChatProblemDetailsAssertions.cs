@@ -63,7 +63,7 @@ public static class ChatProblemDetailsAssertions
 			Func<TRequest, string> participantOneIdPropertyExpression,
 			Func<TRequest, string> participantTwoIdPropertyExpression)
 		{
-			problemDetails.ShouldSatisfyBadRequest(
+			problemDetails.ShouldSatisfyConflict(
 				ChatExceptionErrorMessages.GetAlreadyExistsMessage(new(new(participantOneIdPropertyExpression(request)), new(participantTwoIdPropertyExpression(request)))));
 		}
 	}

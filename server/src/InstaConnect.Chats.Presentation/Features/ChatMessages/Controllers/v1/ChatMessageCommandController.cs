@@ -36,8 +36,12 @@ public class ChatMessageCommandController : ApiController
 		var commandRequest = _mapper.Map<AddChatMessageCommandRequest>(request);
 		var commandResponse = await _sender.SendAsync(commandRequest, cancellationToken);
 		var response = _mapper.Map<AddChatMessageApiResponse>(commandResponse);
+		var routeValuesResponse = _mapper.Map<AddChatMessageRouteApiResponse>(response);
 
-		return Created(response);
+		return CreatedAtRoute(
+			ChatMessageRouteNames.GetCurrentById,
+			routeValuesResponse,
+			response);
 	}
 
 	// PUT: api/participants/current/chats/5f0f2dd0-e957-4d72-8141-767a36fc6e95/messages/5f0f2dd0-e957-4d72-8141-767a36fc6e95

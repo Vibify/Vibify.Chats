@@ -2,7 +2,7 @@ using InstaConnect.Chats.Domain.Features.Chats.Utilities;
 
 namespace InstaConnect.Chats.Domain.Features.Chats.Exceptions;
 
-public class ChatAlreadyExistsException : BadRequestException
+public class ChatAlreadyExistsException : ConflictException
 {
 	public ChatAlreadyExistsException(ChatId id)
 		: base(ChatExceptionErrorMessages.GetAlreadyExistsMessage(id))

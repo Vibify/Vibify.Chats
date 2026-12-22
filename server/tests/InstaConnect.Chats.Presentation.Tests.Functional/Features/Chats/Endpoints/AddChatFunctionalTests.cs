@@ -190,7 +190,7 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenChatAlreadyExists()
+	public async Task AddAsync_ShouldHaveConflictStatusCode_WhenChatAlreadyExists()
 	{
 		// Arrange
 		await ServiceScope.AddAsync(Chat, CancellationToken);
@@ -199,11 +199,11 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 		var response = await ApiClient.AddStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenInvertedChatAlreadyExists()
+	public async Task AddAsync_ShouldHaveConflictStatusCode_WhenInvertedChatAlreadyExists()
 	{
 		// Arrange
 		await ServiceScope.AddAsync(Chat, CancellationToken);
@@ -213,7 +213,7 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 		var response = await ApiClient.AddStatusCodeAsync(_invertedRequest, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Fact]
@@ -245,7 +245,7 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenChatAlreadyExistsAndParticipantOneIdIsInvalid(
+	public async Task AddAsync_ShouldHaveConflictStatusCode_WhenChatAlreadyExistsAndParticipantOneIdIsInvalid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -257,12 +257,12 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 		var response = await ApiClient.AddStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenInvertedChatAlreadyExistsAndParticipantOneIdIsInvalid(
+	public async Task AddAsync_ShouldHaveConflictStatusCode_WhenInvertedChatAlreadyExistsAndParticipantOneIdIsInvalid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -274,7 +274,7 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 		var response = await ApiClient.AddStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Theory]
@@ -313,7 +313,7 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenChatAlreadyExistsAndParticipantTwoIdIsInvalid(
+	public async Task AddAsync_ShouldHaveConflictStatusCode_WhenChatAlreadyExistsAndParticipantTwoIdIsInvalid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -324,12 +324,12 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 		var response = await ApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenInvertedChatAlreadyExistsAndParticipantTwoIdIsInvalid(
+	public async Task AddAsync_ShouldHaveConflictStatusCode_WhenInvertedChatAlreadyExistsAndParticipantTwoIdIsInvalid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -341,7 +341,7 @@ public class AddChatFunctionalTests : BaseChatPresentationCommandFunctionalTest
 		var response = await ApiClient.AddStatusCodeAsync(invertedRequest, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Theory]
