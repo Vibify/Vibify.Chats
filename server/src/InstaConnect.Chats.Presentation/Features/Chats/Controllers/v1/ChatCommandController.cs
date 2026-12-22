@@ -25,7 +25,7 @@ public class ChatCommandController : ApiController
 	}
 
 	// POST: api/participants/current/chats
-	[HttpPost]
+	[HttpPost(Name = ChatRouteNames.Add)]
 	public async Task<ActionResult<AddChatApiResponse>> AddAsync(
 		AddChatApiRequest request,
 		CancellationToken cancellationToken)

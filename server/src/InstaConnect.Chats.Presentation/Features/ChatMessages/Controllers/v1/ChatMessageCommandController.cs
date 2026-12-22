@@ -28,7 +28,7 @@ public class ChatMessageCommandController : ApiController
 	}
 
 	// POST: api/participants/current/chats/5f0f2dd0-e957-4d72-8141-767a36fc6e95/messages
-	[HttpPost]
+	[HttpPost(Name = ChatMessageRouteNames.Add)]
 	public async Task<ActionResult<AddChatMessageApiResponse>> AddAsync(
 		AddChatMessageApiRequest request,
 		CancellationToken cancellationToken)
@@ -41,7 +41,7 @@ public class ChatMessageCommandController : ApiController
 	}
 
 	// PUT: api/participants/current/chats/5f0f2dd0-e957-4d72-8141-767a36fc6e95/messages/5f0f2dd0-e957-4d72-8141-767a36fc6e95
-	[HttpPut(ChatMessageRoutes.Id)]
+	[HttpPut(ChatMessageRoutes.Id, Name = ChatMessageRouteNames.Update)]
 	[Authorize(ChatMessageAuthorizationPolicies.Update)]
 	public async Task<ActionResult<UpdateChatMessageApiResponse>> UpdateAsync(
 		UpdateChatMessageApiRequest request,
@@ -55,7 +55,7 @@ public class ChatMessageCommandController : ApiController
 	}
 
 	// DELETE: api/participants/current/chats/5f0f2dd0-e957-4d72-8141-767a36fc6e95/messages/5f0f2dd0-e957-4d72-8141-767a36fc6e95
-	[HttpDelete(ChatMessageRoutes.Id)]
+	[HttpDelete(ChatMessageRoutes.Id, Name = ChatMessageRouteNames.DeleteCurrent)]
 	[Authorize(ChatMessageAuthorizationPolicies.Delete)]
 	public async Task<ActionResult> DeleteCurrentAsync(
 		DeleteCurrentChatMessageApiRequest request,
