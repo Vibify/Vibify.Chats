@@ -59,6 +59,16 @@ public class UpdateChatMessageFunctionalTests : BaseChatMessagePresentationComma
 	}
 
 	[Fact]
+	public async Task UpdateAsync_ShouldReturnUnauthorizedProblemDetails_WhenRequestIsUnauthorized()
+	{
+		// Act
+		var response = await ApiClient.UpdateProblemDetailsAsync(_request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyUnauthorized();
+	}
+
+	[Fact]
 	public async Task UpdateAsync_ShouldHaveForbiddenStatusCode_WhenUserIsNotOwner()
 	{
 		// Arrange
@@ -69,6 +79,19 @@ public class UpdateChatMessageFunctionalTests : BaseChatMessagePresentationComma
 
 		// Assert
 		response.ShouldBeForbidden();
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldHaveForbiddenProblemDetails_WhenUserIsNotOwner()
+	{
+		// Arrange
+		var accessToken = _accessTokenBuilder.WithId(ParticipantTwoId).Build();
+
+		// Act
+		var response = await ApiClient.UpdateProblemDetailsAsync(_invertedRequest, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyForbidden();
 	}
 
 	[Theory]

@@ -61,6 +61,16 @@ public class GetAllCurrentChatsFunctionalTests : BaseChatPresentationQueryFuncti
 		response.ShouldBeUnauthorized();
 	}
 
+	[Fact]
+	public async Task GetAllCurrentAsync_ShouldReturnUnauthorizedProblemDetails_WhenRequestIsUnauthorized()
+	{
+		// Act
+		var response = await ApiClient.GetAllCurrentProblemDetailsAsync(_request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyUnauthorized();
+	}
+
 	[Theory]
 	[UserNameTooLongData]
 	public async Task GetAllCurrentAsync_ShouldHaveBadRequestStatusCode_WhenParticipantTwoNameIsInvalid(

@@ -58,6 +58,16 @@ public class GetAllCurrentChatMessagesFunctionalTests : BaseChatMessagePresentat
 		response.ShouldBeUnauthorized();
 	}
 
+	[Fact]
+	public async Task GetAllCurrentAsync_ShouldReturnUnauthorizedProblemDetails_WhenRequestIsUnauthorized()
+	{
+		// Act
+		var response = await ApiClient.GetAllCurrentProblemDetailsAsync(_request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyUnauthorized();
+	}
+
 	[Theory]
 	[UserIdTooShortData]
 	[UserIdTooLongData]
@@ -263,6 +273,19 @@ public class GetAllCurrentChatMessagesFunctionalTests : BaseChatMessagePresentat
 
 		// Assert
 		response.ShouldBeNotFound();
+	}
+
+	[Fact]
+	public async Task GetAllCurrentAsync_ShouldHaveChatNotFoundProblemDetails_WhenChatNotFound()
+	{
+		// Arrange
+		await ServiceScope.DeleteAsync(Chat, CancellationToken);
+
+		// Act
+		var response = await ApiClient.GetAllCurrentProblemDetailsAsync(_request, _accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyChatNotFound(_request);
 	}
 
 	[Fact]

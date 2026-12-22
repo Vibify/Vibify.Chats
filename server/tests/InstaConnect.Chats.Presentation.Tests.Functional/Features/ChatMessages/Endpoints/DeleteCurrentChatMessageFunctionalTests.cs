@@ -63,6 +63,16 @@ public class DeleteCurrentChatMessageFunctionalTests : BaseChatMessagePresentati
 	}
 
 	[Fact]
+	public async Task DeleteCurrentAsync_ShouldReturnUnauthorizedProblemDetails_WhenRequestIsUnauthorized()
+	{
+		// Act
+		var response = await ApiClient.DeleteCurrentProblemDetailsAsync(_request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyUnauthorized();
+	}
+
+	[Fact]
 	public async Task DeleteCurrentAsync_ShouldHaveForbiddenStatusCode_WhenUserIsNotOwner()
 	{
 		// Arrange
@@ -73,6 +83,19 @@ public class DeleteCurrentChatMessageFunctionalTests : BaseChatMessagePresentati
 
 		// Assert
 		response.ShouldBeForbidden();
+	}
+
+	[Fact]
+	public async Task DeleteCurrentAsync_ShouldHaveForbiddenProblemDetails_WhenUserIsNotOwner()
+	{
+		// Arrange
+		var accessToken = _accessTokenBuilder.WithId(ParticipantTwoId).Build();
+
+		// Act
+		var response = await ApiClient.DeleteCurrentProblemDetailsAsync(_invertedRequest, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyForbidden();
 	}
 
 	[Theory]
