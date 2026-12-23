@@ -1,8 +1,3 @@
-using Vibify.Chats.Infrastructure.Features.Common.Extensions;
-using Vibify.Chats.Infrastructure.Features.Common.Utilities;
-using Vibify.Chats.Tests.Features.ChatMessages.Extensions;
-using Vibify.Common.Tests.Features.Extensions;
-
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -10,6 +5,11 @@ using Microsoft.AspNetCore.TestHost;
 using Testcontainers.Kafka;
 using Testcontainers.MongoDb;
 using Testcontainers.Redis;
+
+using Vibify.Chats.Infrastructure.Features.Common.Extensions;
+using Vibify.Chats.Infrastructure.Features.Common.Utilities;
+using Vibify.Chats.Tests.Features.ChatMessages.Extensions;
+using Vibify.Common.Tests.Features.Extensions;
 
 namespace Vibify.Chats.Tests.Features.Common.Utilities;
 

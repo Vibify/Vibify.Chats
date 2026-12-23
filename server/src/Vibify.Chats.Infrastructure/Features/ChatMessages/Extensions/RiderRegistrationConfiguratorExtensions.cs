@@ -1,7 +1,7 @@
+using MassTransit;
+
 using Vibify.Chats.Events.Features.ChatMessages.Models;
 using Vibify.Common.Infrastructure.Features.Events.Extensions;
-
-using MassTransit;
 
 namespace Vibify.Chats.Infrastructure.Features.ChatMessages.Extensions;
 

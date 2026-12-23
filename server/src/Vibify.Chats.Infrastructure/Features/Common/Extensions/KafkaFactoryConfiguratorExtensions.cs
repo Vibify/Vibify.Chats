@@ -1,12 +1,12 @@
+using MassTransit;
+
+using Microsoft.Extensions.Configuration;
+
 using Vibify.Chats.Infrastructure.Features.Users.EventHandlers;
 using Vibify.Chats.Infrastructure.Features.Users.Models.Options;
 using Vibify.Common.Infrastructure.Features.Events.Extensions;
 using Vibify.Common.Infrastructure.Features.Events.Utilities;
 using Vibify.Identity.Events.Features.Users;
-
-using MassTransit;
-
-using Microsoft.Extensions.Configuration;
 
 namespace Vibify.Chats.Infrastructure.Features.Common.Extensions;
 

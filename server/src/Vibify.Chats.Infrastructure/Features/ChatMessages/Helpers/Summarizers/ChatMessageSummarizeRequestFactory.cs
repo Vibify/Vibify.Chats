@@ -1,6 +1,6 @@
-using Vibify.Chats.Domain.Features.ChatMessages.Utilities;
-
 using Microsoft.Extensions.AI;
+
+using Vibify.Chats.Domain.Features.ChatMessages.Utilities;
 
 using AIChatMessage = Microsoft.Extensions.AI.ChatMessage;
 using ChatMessage = Vibify.Chats.Domain.Features.ChatMessages.Models.Entities.ChatMessage;

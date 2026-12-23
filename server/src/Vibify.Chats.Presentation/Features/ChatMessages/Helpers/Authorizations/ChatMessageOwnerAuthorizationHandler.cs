@@ -1,8 +1,8 @@
+using Microsoft.AspNetCore.Authorization;
+
 using Vibify.Chats.Domain.Features.ChatMessages.Abstractions;
 using Vibify.Chats.Presentation.Features.ChatMessages.Abstractions;
 using Vibify.Common.Presentation.Features.Authorizations.Extensions;
-
-using Microsoft.AspNetCore.Authorization;
 
 namespace Vibify.Chats.Presentation.Features.ChatMessages.Helpers.Authorizations;
 

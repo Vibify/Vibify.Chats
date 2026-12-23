@@ -1,7 +1,7 @@
+using Microsoft.AspNetCore.SignalR;
+
 using Vibify.Chats.Domain.Features.ChatMessages.Abstractions;
 using Vibify.Chats.Presentation.Features.ChatMessages.Abstractions;
-
-using Microsoft.AspNetCore.SignalR;
 
 namespace Vibify.Chats.Presentation.Features.ChatMessages.Helpers;
 

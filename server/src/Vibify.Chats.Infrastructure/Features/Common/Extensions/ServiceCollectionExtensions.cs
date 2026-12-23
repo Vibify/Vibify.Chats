@@ -1,3 +1,6 @@
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
+
 using Vibify.Chats.Infrastructure.Features.ChatMessageImages.Extensions;
 using Vibify.Chats.Infrastructure.Features.Chats.Extensions;
 using Vibify.Chats.Infrastructure.Features.Common.Utilities;
@@ -15,9 +18,6 @@ using Vibify.Common.Infrastructure.Features.Jsons.Extensions;
 using Vibify.Common.Infrastructure.Features.OutboxEvents.Extensions;
 using Vibify.Common.Infrastructure.Features.Summarizers.Extensions;
 using Vibify.Common.Infrastructure.Features.Telemetries.Extensions;
-
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.Configuration;
 
 namespace Vibify.Chats.Infrastructure.Features.Common.Extensions;
 

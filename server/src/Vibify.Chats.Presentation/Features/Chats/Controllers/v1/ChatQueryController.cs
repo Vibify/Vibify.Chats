@@ -1,9 +1,9 @@
+using Microsoft.AspNetCore.Authorization;
+
 using Vibify.Chats.Application.Features.Chats.Queries.GetAll;
 using Vibify.Chats.Application.Features.Chats.Queries.GetById;
 using Vibify.Chats.Presentation.Features.Chats.Models.Requests;
 using Vibify.Chats.Presentation.Features.Chats.Utilities;
-
-using Microsoft.AspNetCore.Authorization;
 
 namespace Vibify.Chats.Presentation.Features.Chats.Controllers.v1;
 

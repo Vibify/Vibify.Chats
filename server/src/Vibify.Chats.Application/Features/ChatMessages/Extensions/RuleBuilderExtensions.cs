@@ -1,6 +1,6 @@
-using Vibify.Chats.Domain.Features.ChatMessages.Utilities;
-
 using Microsoft.AspNetCore.Http;
+
+using Vibify.Chats.Domain.Features.ChatMessages.Utilities;
 
 namespace Vibify.Chats.Application.Features.ChatMessages.Extensions;
 

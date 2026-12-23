@@ -1,9 +1,9 @@
+using Microsoft.Extensions.DependencyInjection;
+
 using Vibify.Chats.Domain.Features.ChatMessages.Models.Responses;
 using Vibify.Chats.Domain.Features.ChatMessages.Models.ValueObjects;
 using Vibify.Chats.Domain.Features.Chats.Models.Responses;
 using Vibify.Chats.Domain.Features.Chats.Models.ValueObjects;
-
-using Microsoft.Extensions.DependencyInjection;
 
 namespace Vibify.Chats.Infrastructure.Tests.Features.ChatMessages.Utilities;
 

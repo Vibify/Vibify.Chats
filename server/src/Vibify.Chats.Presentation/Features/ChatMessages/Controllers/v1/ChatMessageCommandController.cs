@@ -1,11 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
+
 using Vibify.Chats.Application.Features.ChatMessages.Commands.Add;
 using Vibify.Chats.Application.Features.ChatMessages.Commands.Delete;
 using Vibify.Chats.Application.Features.ChatMessages.Commands.Update;
 using Vibify.Chats.Presentation.Features.ChatMessages.Models.Requests;
 using Vibify.Chats.Presentation.Features.ChatMessages.Models.Responses;
 using Vibify.Chats.Presentation.Features.ChatMessages.Utilities;
-
-using Microsoft.AspNetCore.Authorization;
 
 namespace Vibify.Chats.Presentation.Features.ChatMessages.Controllers.v1;
 

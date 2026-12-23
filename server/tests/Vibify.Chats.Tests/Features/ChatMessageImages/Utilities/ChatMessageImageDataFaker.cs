@@ -1,6 +1,6 @@
-using Vibify.Chats.Domain.Features.ChatMessageImages.Utilities;
-
 using Microsoft.AspNetCore.Http;
+
+using Vibify.Chats.Domain.Features.ChatMessageImages.Utilities;
 
 namespace Vibify.Chats.Tests.Features.ChatMessageImages.Utilities;
 

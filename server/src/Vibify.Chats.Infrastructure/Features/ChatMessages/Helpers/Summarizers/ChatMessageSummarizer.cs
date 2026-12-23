@@ -1,7 +1,7 @@
+using Microsoft.Extensions.AI;
+
 using Vibify.Chats.Domain.Features.ChatMessages.Abstractions;
 using Vibify.Common.Domain.Features.Mappers.Abstractions;
-
-using Microsoft.Extensions.AI;
 
 using ChatMessage = Vibify.Chats.Domain.Features.ChatMessages.Models.Entities.ChatMessage;
 

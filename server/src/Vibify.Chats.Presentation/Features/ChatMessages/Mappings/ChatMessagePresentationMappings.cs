@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.SignalR;
+
 using Vibify.Chats.Application.Features.ChatMessages.Commands.Add;
 using Vibify.Chats.Application.Features.ChatMessages.Commands.Delete;
 using Vibify.Chats.Application.Features.ChatMessages.Commands.Update;
@@ -7,8 +9,6 @@ using Vibify.Chats.Application.Features.ChatMessages.Queries.GetById;
 using Vibify.Chats.Presentation.Features.ChatMessageImages.Models.Responses;
 using Vibify.Chats.Presentation.Features.ChatMessages.Models.Requests;
 using Vibify.Chats.Presentation.Features.ChatMessages.Models.Responses;
-
-using Microsoft.AspNetCore.SignalR;
 
 namespace Vibify.Chats.Presentation.Features.ChatMessages.Mappings;
 

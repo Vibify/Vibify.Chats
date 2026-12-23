@@ -5,7 +5,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Common\Vibify.Common.Presentation\Vibify.Common.Presentation.csproj" />
+    <PackageReference Include="Vibify.Common.Presentation" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Vibify.Chats.Application\Vibify.Chats.Application.csproj" />
     <ProjectReference Include="..\Vibify.Chats.Infrastructure\Vibify.Chats.Infrastructure.csproj" />
   </ItemGroup>
