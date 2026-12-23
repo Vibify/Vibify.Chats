@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vibify.Chats.Domain.Tests\Vibify.Chats.Domain.Tests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="ChatMessages">
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Helpers" />
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Models.Requests" />
+    <Using Include="Vibify.Chats.Domain.Tests.Features.ChatMessages.Assertions" />
+    <Using Include="Vibify.Chats.Domain.Tests.Features.ChatMessages.Builders" />
+    <Using Include="Vibify.Chats.Domain.Tests.Features.ChatMessages.Utilities" />
+    <Using Include="Vibify.Chats.Domain.Tests.Unit.Features.ChatMessages.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="Chats">
+    <Using Include="Vibify.Chats.Domain.Features.Chats.Models.Requests" />
+    <Using Include="Vibify.Chats.Domain.Tests.Features.Chats.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Chats.Domain.Tests.Features.Users.Utilities" />
+  </ItemGroup>
+
+</Project>

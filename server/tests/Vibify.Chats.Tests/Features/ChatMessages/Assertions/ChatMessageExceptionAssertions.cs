@@ -1,0 +1,36 @@
+using Vibify.Chats.Domain.Features.ChatMessages.Exceptions;
+
+namespace Vibify.Chats.Tests.Features.ChatMessages.Assertions;
+
+public static class ChatMessageExceptionAssertions
+{
+	extension(Func<Task> func)
+	{
+		public async Task ShouldThrowChatMessageNotFoundExceptionAsync<TRequest>(
+			TRequest request,
+			Func<TRequest, string> participantOneIdPropertyExpression,
+			Func<TRequest, string> participantTwoIdPropertyExpression,
+			Func<TRequest, string> messageIdPropertyExpression,
+			CancellationToken cancellationToken)
+		{
+			await func.ShouldThrowAsync<ChatMessageNotFoundException>(
+				ChatMessageExceptionErrorMessages.GetNotFoundMessage(
+					new(
+						new(
+							new(participantOneIdPropertyExpression(request)),
+							new(participantTwoIdPropertyExpression(request))),
+						messageIdPropertyExpression(request))),
+				cancellationToken);
+		}
+
+		public async Task ShouldThrowChatMessageNotFoundExceptionAsync<TRequest>(
+			TRequest request,
+			Func<TRequest, ChatMessageId> idPropertyExpression,
+			CancellationToken cancellationToken)
+		{
+			await func.ShouldThrowAsync<ChatMessageNotFoundException>(
+				ChatMessageExceptionErrorMessages.GetNotFoundMessage(idPropertyExpression(request)),
+				cancellationToken);
+		}
+	}
+}

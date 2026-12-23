@@ -1,0 +1,17 @@
+using Vibify.Chats.Presentation.Features.Common.Extensions;
+using Vibify.Chats.Tests.Features.Chats.Utilities;
+
+namespace Vibify.Chats.Presentation.Tests.Unit.Features.Chats.Utilities;
+
+public abstract class BaseChatPresentationQueryUnitTest : BaseChatQueryTest
+{
+	protected IApplicationSender Sender { get; }
+
+	protected IApplicationMapper Mapper { get; }
+
+	protected BaseChatPresentationQueryUnitTest()
+	{
+		Sender = MockFactory.CreateApplicationSender();
+		Mapper = MockFactory.CreateMapper(ChatsPresentationReference.Assembly);
+	}
+}

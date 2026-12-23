@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\Vibify.Common.Application.Tests\Vibify.Common.Application.Tests.csproj" />
+    <ProjectReference Include="..\..\..\Common\Vibify.Common.Presentation.Tests\Vibify.Common.Presentation.Tests.csproj" />
+    <ProjectReference Include="..\Vibify.Chats.Tests\Vibify.Chats.Tests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Chats.Domain.Features.Users.Models.Entities" />
+    <Using Include="Vibify.Chats.Domain.Features.Users.Models.ValueObjects" />
+    <Using Include="Vibify.Chats.Presentation.Features.Users.Abstractions" />
+    <Using Include="Vibify.Chats.Tests.Features.Users.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="Chats">
+    <Using Include="Vibify.Chats.Domain.Features.Chats.Models.Entities" />
+    <Using Include="Vibify.Chats.Domain.Features.Chats.Models.Requests" />
+    <Using Include="Vibify.Chats.Presentation.Features.Chats.Models.Requests" />
+    <Using Include="Vibify.Chats.Presentation.Features.Chats.Models.Responses" />
+    <Using Include="Vibify.Chats.Presentation.Tests.Features.Chats.Assertions" />
+    <Using Include="Vibify.Chats.Presentation.Tests.Features.Chats.Utilities" />
+    <Using Include="Vibify.Chats.Tests.Features.Chats.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="ChatMessages">
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Models.Entities" />
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Models.Requests" />
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Models.ValueObjects" />
+    <Using Include="Vibify.Chats.Presentation.Features.ChatMessages.Models.Requests" />
+    <Using Include="Vibify.Chats.Presentation.Features.ChatMessages.Models.Responses" />
+    <Using Include="Vibify.Chats.Presentation.Tests.Features.ChatMessages.Assertions" />
+    <Using Include="Vibify.Chats.Presentation.Tests.Features.ChatMessages.Utilities" />
+    <Using Include="Vibify.Chats.Tests.Features.ChatMessages.Utilities" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,23 @@
+using Vibify.Chats.Domain.Features.ChatMessageImages.Models.ValueObjects;
+using Vibify.Chats.Infrastructure.Tests.Features.ChatMessageImages.Utilities;
+
+namespace Vibify.Chats.Infrastructure.Tests.Features.ChatMessageImages.Assertions;
+
+public static class ChatMessageImageMatchAssertions
+{
+	extension(ChatMessageImage response)
+	{
+		public void ShouldSatisfy(ChatMessageImageId id, ChatMessageImage chatMessageImage)
+		{
+			response.ShouldSatisfy(p => p.Matches(id, chatMessageImage));
+		}
+	}
+
+	extension(ICollection<ChatMessageImage> response)
+	{
+		public void ShouldSatisfy(ICollection<ChatMessageImageId> ids, ICollection<ChatMessageImage> chatMessageImages)
+		{
+			response.ShouldSatisfy(p => p.Matches(ids, chatMessageImages));
+		}
+	}
+}

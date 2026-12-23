@@ -1,0 +1,27 @@
+using Vibify.Chats.Tests.Features.Chats.Assertions;
+
+namespace Vibify.Chats.Infrastructure.Tests.Integration.Features.Chats.Repositories;
+
+public class AddChatCommandRepositoryIntegrationTests : BaseChatInfrastructureCommandIntegrationTest
+{
+	public AddChatCommandRepositoryIntegrationTests(ChatsWebApplicationFactory webApplicationFactory)
+		: base(webApplicationFactory)
+	{
+	}
+
+	public override async Task InitializeAsync()
+	{
+		await ServiceScope.SetupAddChatAsync(ParticipantOne, ParticipantTwo, CancellationToken);
+	}
+
+	[Fact]
+	public async Task AddAsync_ShouldAddChat_WhenCommandIsValid()
+	{
+		// Act
+		await Repository.AddAsync(Chat, CancellationToken);
+		var chat = await ServiceScope.GetByIdAsync(ChatId, CancellationToken);
+
+		// Assert
+		chat.ShouldSatisfy(Chat);
+	}
+}

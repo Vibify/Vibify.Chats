@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\src\Services\Chats\Vibify.Chats.Infrastructure\Vibify.Chats.Infrastructure.csproj" />
+    <ProjectReference Include="..\Vibify.Chats.Infrastructure.Tests\Vibify.Chats.Infrastructure.Tests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Common">
+    <Using Include="Vibify.Chats.Infrastructure.Tests.Features.Common.Builders" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Chats.Domain.Features.Users.Models.Requests" />
+    <Using Include="Vibify.Chats.Infrastructure.Features.Users.Helpers.Repositories" />
+    <Using Include="Vibify.Chats.Infrastructure.Tests.Features.Users.Assertions" />
+    <Using Include="Vibify.Chats.Infrastructure.Tests.Features.Users.Utilities" />
+    <Using Include="Vibify.Chats.Infrastructure.Tests.Unit.Features.Users.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="ChatMessageImages">
+    <Using Include="Vibify.Chats.Infrastructure.Features.ChatMessageImages.Helpers.Repositories" />
+    <Using Include="Vibify.Chats.Infrastructure.Tests.Unit.Features.ChatMessageImages.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="ChatMessages">
+    <Using Include="Vibify.Chats.Infrastructure.Features.ChatMessages.Helpers.Repositories" />
+    <Using Include="Vibify.Chats.Infrastructure.Tests.Features.ChatMessages.Assertions" />
+    <Using Include="Vibify.Chats.Infrastructure.Tests.Features.ChatMessages.Utilities" />
+    <Using Include="Vibify.Chats.Infrastructure.Tests.Unit.Features.ChatMessages.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="Chats">
+    <Using Include="Vibify.Chats.Domain.Features.Chats.Models.Requests" />
+    <Using Include="Vibify.Chats.Infrastructure.Features.Chats.Helpers.Repositories" />
+    <Using Include="Vibify.Chats.Infrastructure.Tests.Features.Chats.Assertions" />
+    <Using Include="Vibify.Chats.Infrastructure.Tests.Features.Chats.Utilities" />
+    <Using Include="Vibify.Chats.Infrastructure.Tests.Unit.Features.Chats.Utilities" />
+  </ItemGroup>
+
+</Project>

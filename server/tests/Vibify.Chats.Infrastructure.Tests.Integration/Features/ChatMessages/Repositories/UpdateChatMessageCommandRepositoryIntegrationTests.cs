@@ -1,0 +1,52 @@
+using Vibify.Chats.Infrastructure.Tests.Features.ChatMessages.Utilities;
+using Vibify.Chats.Tests.Features.ChatMessages.Assertions;
+
+namespace Vibify.Chats.Infrastructure.Tests.Integration.Features.ChatMessages.Repositories;
+
+public class UpdateChatMessageCommandRepositoryIntegrationTests : BaseChatMessageInfrastructureCommandIntegrationTest
+{
+	public UpdateChatMessageCommandRepositoryIntegrationTests(ChatsWebApplicationFactory webApplicationFactory)
+		: base(webApplicationFactory)
+	{
+	}
+
+	public override async Task InitializeAsync()
+	{
+		await ServiceScope.SetupUpdateChatMessageAsync(
+			ParticipantOne,
+			ParticipantTwo,
+			Chat,
+			ChatMessage,
+			ChatMessageImages,
+			CancellationToken);
+		await ServiceScope.SetupUpdateChatMessageCacheAsync(ChatMessage, CancellationToken);
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldUpdateChatMessage_WhenCommandIsValid()
+	{
+		// Arrange
+		var updatedChatMessage = ChatMessageBuilderFactory.Create(Chat).WithMessageId(ChatMessageId).Build();
+
+		// Act
+		await Repository.UpdateAsync(updatedChatMessage, CancellationToken);
+		var chatMessage = await ServiceScope.GetByIdAsync(ChatMessageId, CancellationToken);
+
+		// Assert
+		chatMessage.ShouldSatisfy(updatedChatMessage);
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldDeleteCachedChatMessage_WhenCommandIsValid()
+	{
+		// Arrange
+		var updatedChatMessage = ChatMessageBuilderFactory.Create(Chat).WithMessageId(ChatMessageId).Build();
+
+		// Act
+		await Repository.UpdateAsync(updatedChatMessage, CancellationToken);
+		var cachedChatMessage = await ServiceScope.GetCacheByIdAsync(updatedChatMessage, CancellationToken);
+
+		// Assert
+		cachedChatMessage.ShouldBeNull();
+	}
+}

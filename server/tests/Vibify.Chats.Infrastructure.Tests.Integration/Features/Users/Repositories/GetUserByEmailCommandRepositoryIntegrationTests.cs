@@ -1,0 +1,67 @@
+using Vibify.Chats.Tests.Features.Users.DataAttributes.Email;
+using Vibify.Common.Domain.Features.ValueObjects.Models;
+using Vibify.Common.Infrastructure.Tests.Features.Builders;
+
+namespace Vibify.Chats.Infrastructure.Tests.Integration.Features.Users.Repositories;
+
+public class GetUserByEmailCommandRepositoryIntegrationTests : BaseUserInfrastructureCommandIntegrationTest
+{
+	private readonly EmailBuilderFactory _emailBuilderFactory;
+	private readonly EmailBuilder _emailBuilder;
+	private readonly Email _email;
+
+	private readonly UserInclude _include;
+
+	public GetUserByEmailCommandRepositoryIntegrationTests(ChatsWebApplicationFactory webApplicationFactory)
+		: base(webApplicationFactory)
+	{
+		_emailBuilderFactory = new();
+		_emailBuilder = _emailBuilderFactory.Create(ParticipantOne.Email);
+		_email = _emailBuilder.Build();
+
+		_include = IncludeBuilderFactory.Create().WithChats().WithChatMessages().Build();
+	}
+
+	public override async Task InitializeAsync()
+	{
+		await ServiceScope.SetupGetUserByIdAsync(ParticipantOne, CancellationToken);
+	}
+
+	[Fact]
+	public async Task GetByEmailAsync_ShouldReturnNull_WhenEmailIsInvalid()
+	{
+		// Arrange
+		await ServiceScope.DeleteAsync(ParticipantOne, CancellationToken);
+
+		// Act
+		var response = await Repository.GetByEmailAsync(_email, _include, CancellationToken);
+
+		// Assert
+		response.ShouldBeNull();
+	}
+
+	[Fact]
+	public async Task GetByEmailAsync_ShouldReturnResponse_WhenCommandIsValid()
+	{
+		// Act
+		var response = await Repository.GetByEmailAsync(_email, _include, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(_email, ParticipantOne);
+	}
+
+	[Theory]
+	[UserEmailDifferentCaseData]
+	public async Task GetByEmailAsync_ShouldReturnResponse_WhenCommandAndEmailAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var email = _emailBuilder.WithEmail(transformer).Build();
+
+		// Act
+		var response = await Repository.GetByEmailAsync(email, _include, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(email, ParticipantOne);
+	}
+}

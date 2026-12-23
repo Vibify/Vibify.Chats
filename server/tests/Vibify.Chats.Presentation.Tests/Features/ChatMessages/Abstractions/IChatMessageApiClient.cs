@@ -1,0 +1,41 @@
+using Vibify.Common.Domain.Features.AccessTokens.Models;
+
+namespace Vibify.Chats.Presentation.Tests.Features.ChatMessages.Abstractions;
+
+public interface IChatMessageApiClient
+{
+	public Task<ApplicationProblemDetails> GetAllCurrentProblemDetailsAsync(GetAllCurrentChatMessagesApiRequest request, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> GetAllCurrentProblemDetailsAsync(GetAllCurrentChatMessagesApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<GetAllCurrentChatMessagesApiResponse> GetAllCurrentAsync(GetAllCurrentChatMessagesApiRequest request, CancellationToken cancellationToken);
+	public Task<GetAllCurrentChatMessagesApiResponse> GetAllCurrentAsync(GetAllCurrentChatMessagesApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> GetAllCurrentStatusCodeAsync(GetAllCurrentChatMessagesApiRequest request, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> GetAllCurrentStatusCodeAsync(GetAllCurrentChatMessagesApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+
+	public Task<ApplicationProblemDetails> GetCurrentByIdProblemDetailsAsync(GetCurrentChatMessageByIdApiRequest request, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> GetCurrentByIdProblemDetailsAsync(GetCurrentChatMessageByIdApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<GetCurrentChatMessageByIdApiResponse> GetCurrentByIdAsync(GetCurrentChatMessageByIdApiRequest request, CancellationToken cancellationToken);
+	public Task<GetCurrentChatMessageByIdApiResponse> GetCurrentByIdAsync(GetCurrentChatMessageByIdApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> GetCurrentByIdStatusCodeAsync(GetCurrentChatMessageByIdApiRequest request, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> GetCurrentByIdStatusCodeAsync(GetCurrentChatMessageByIdApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+
+	public Task<ApplicationProblemDetails> AddProblemDetailsAsync(AddChatMessageApiRequest request, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> AddProblemDetailsAsync(AddChatMessageApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<AddChatMessageApiResponse> AddAsync(AddChatMessageApiRequest request, CancellationToken cancellationToken);
+	public Task<AddChatMessageApiResponse> AddAsync(AddChatMessageApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> AddStatusCodeAsync(AddChatMessageApiRequest request, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> AddStatusCodeAsync(AddChatMessageApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+
+	public Task<ApplicationProblemDetails> UpdateProblemDetailsAsync(UpdateChatMessageApiRequest request, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> UpdateProblemDetailsAsync(UpdateChatMessageApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<UpdateChatMessageApiResponse> UpdateAsync(UpdateChatMessageApiRequest request, CancellationToken cancellationToken);
+	public Task<UpdateChatMessageApiResponse> UpdateAsync(UpdateChatMessageApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> UpdateStatusCodeAsync(UpdateChatMessageApiRequest request, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> UpdateStatusCodeAsync(UpdateChatMessageApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+
+	public Task<ApplicationProblemDetails> DeleteCurrentProblemDetailsAsync(DeleteCurrentChatMessageApiRequest request, CancellationToken cancellationToken);
+	public Task<ApplicationProblemDetails> DeleteCurrentProblemDetailsAsync(DeleteCurrentChatMessageApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task DeleteCurrentAsync(DeleteCurrentChatMessageApiRequest request, CancellationToken cancellationToken);
+	public Task DeleteCurrentAsync(DeleteCurrentChatMessageApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> DeleteCurrentStatusCodeAsync(DeleteCurrentChatMessageApiRequest request, CancellationToken cancellationToken);
+	public Task<HttpStatusCode> DeleteCurrentStatusCodeAsync(DeleteCurrentChatMessageApiRequest request, AccessToken accessToken, CancellationToken cancellationToken);
+}

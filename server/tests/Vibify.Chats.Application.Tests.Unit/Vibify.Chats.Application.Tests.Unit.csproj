@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\src\Services\Chats\Vibify.Chats.Application\Vibify.Chats.Application.csproj" />
+    <ProjectReference Include="..\Vibify.Chats.Application.Tests\Vibify.Chats.Application.Tests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Common">
+    <Using Include="Vibify.Chats.Application.Features.Common.Extensions" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Chats.Application.Tests.Features.Users.Assertions" />
+    <Using Include="Vibify.Chats.Application.Tests.Features.Users.Builders" />
+    <Using Include="Vibify.Chats.Application.Tests.Features.Users.Utilities" />
+    <Using Include="Vibify.Chats.Application.Tests.Unit.Features.Users.Utilities" />
+    <Using Include="Vibify.Chats.Tests.Features.Users.Assertions" />
+    <Using Include="Vibify.Chats.Tests.Features.Users.DataAttributes.Id" />
+  </ItemGroup>
+
+  <ItemGroup Label="Chats">
+    <Using Include="Vibify.Chats.Application.Tests.Features.Chats.Assertions" />
+    <Using Include="Vibify.Chats.Application.Tests.Features.Chats.Builders" />
+    <Using Include="Vibify.Chats.Application.Tests.Features.Chats.Utilities" />
+    <Using Include="Vibify.Chats.Application.Tests.Unit.Features.Chats.Utilities" />
+    <Using Include="Vibify.Chats.Tests.Features.Chats.Assertions" />
+  </ItemGroup>
+
+  <ItemGroup Label="ChatMessages">
+    <Using Include="Vibify.Chats.Application.Tests.Features.ChatMessages.Assertions" />
+    <Using Include="Vibify.Chats.Application.Tests.Features.ChatMessages.Builders" />
+    <Using Include="Vibify.Chats.Application.Tests.Features.ChatMessages.Utilities" />
+    <Using Include="Vibify.Chats.Application.Tests.Unit.Features.ChatMessages.Utilities" />
+  </ItemGroup>
+
+</Project>

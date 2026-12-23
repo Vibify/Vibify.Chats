@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\Vibify.Common.Infrastructure\Vibify.Common.Infrastructure.csproj" />
+    <ProjectReference Include="..\Vibify.Chats.Application\Vibify.Chats.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Common">
+    <Using Include="Vibify.Chats.Domain.Features.Common.Models.Requests" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Chats.Domain.Features.Users.Models.Entities" />
+    <Using Include="Vibify.Chats.Domain.Features.Users.Models.Requests" />
+    <Using Include="Vibify.Chats.Domain.Features.Users.Models.Responses" />
+    <Using Include="Vibify.Chats.Domain.Features.Users.Models.ValueObjects" />
+    <Using Include="Vibify.Chats.Infrastructure.Features.Users.Abstractions" />
+    <Using Include="Vibify.Chats.Infrastructure.Features.Users.Extensions" />
+  </ItemGroup>
+
+  <ItemGroup Label="Chats">
+    <Using Include="Vibify.Chats.Domain.Features.Chats.Models.Entities" />
+    <Using Include="Vibify.Chats.Domain.Features.Chats.Models.Requests" />
+    <Using Include="Vibify.Chats.Domain.Features.Chats.Models.Responses" />
+    <Using Include="Vibify.Chats.Domain.Features.Chats.Models.ValueObjects" />
+    <Using Include="Vibify.Chats.Infrastructure.Features.Chats.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup Label="ChatMessages">
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Models.Entities" />
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Models.Requests" />
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Models.Responses" />
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Models.ValueObjects" />
+    <Using Include="Vibify.Chats.Infrastructure.Features.ChatMessages.Abstractions" />
+    <Using Include="Vibify.Chats.Infrastructure.Features.ChatMessages.Extensions" />
+  </ItemGroup>
+
+  <ItemGroup Label="ChatMessageImages">
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessageImages.Models.Entities" />
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessageImages.Models.ValueObjects" />
+  </ItemGroup>
+
+</Project>

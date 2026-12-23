@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\Vibify.Common.Domain\Vibify.Common.Domain.csproj" />
+    <ProjectReference Include="..\Vibify.Chats.Events\Vibify.Chats.Events.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Common">
+    <Using Include="Vibify.Chats.Domain.Features.Common.Models.Requests" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Chats.Domain.Features.Users.Abstractions" />
+    <Using Include="Vibify.Chats.Domain.Features.Users.Models.Entities" />
+    <Using Include="Vibify.Chats.Domain.Features.Users.Models.Requests" />
+    <Using Include="Vibify.Chats.Domain.Features.Users.Models.Responses" />
+    <Using Include="Vibify.Chats.Domain.Features.Users.Models.ValueObjects" />
+  </ItemGroup>
+
+  <ItemGroup Label="Chats">
+    <Using Include="Vibify.Chats.Domain.Features.Chats.Abstractions" />
+    <Using Include="Vibify.Chats.Domain.Features.Chats.Models.Entities" />
+    <Using Include="Vibify.Chats.Domain.Features.Chats.Models.Requests" />
+    <Using Include="Vibify.Chats.Domain.Features.Chats.Models.Responses" />
+    <Using Include="Vibify.Chats.Domain.Features.Chats.Models.ValueObjects" />
+  </ItemGroup>
+
+  <ItemGroup Label="ChatMessages">
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Abstractions" />
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Models.Entities" />
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Models.Requests" />
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Models.Responses" />
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Models.ValueObjects" />
+  </ItemGroup>
+
+  <ItemGroup Label="ChatMessageImages">
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessageImages.Models.Entities" />
+  </ItemGroup>
+
+</Project>

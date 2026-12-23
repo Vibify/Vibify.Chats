@@ -1,0 +1,3 @@
+namespace Vibify.Chats.Presentation.Features.ChatMessages.Models.Responses;
+
+public record GetAllCurrentChatMessagesApiResponse(ChatMessageCollectionApiResponse Response);

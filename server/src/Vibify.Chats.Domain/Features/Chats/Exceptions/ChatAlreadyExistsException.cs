@@ -1,0 +1,16 @@
+using Vibify.Chats.Domain.Features.Chats.Utilities;
+
+namespace Vibify.Chats.Domain.Features.Chats.Exceptions;
+
+public class ChatAlreadyExistsException : ConflictException
+{
+	public ChatAlreadyExistsException(ChatId id)
+		: base(ChatExceptionErrorMessages.GetAlreadyExistsMessage(id))
+	{
+	}
+
+	public ChatAlreadyExistsException(ChatId id, Exception exception)
+		: base(ChatExceptionErrorMessages.GetAlreadyExistsMessage(id), exception)
+	{
+	}
+}

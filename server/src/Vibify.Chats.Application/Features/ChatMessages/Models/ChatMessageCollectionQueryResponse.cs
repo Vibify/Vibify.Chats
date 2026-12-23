@@ -1,0 +1,11 @@
+namespace Vibify.Chats.Application.Features.ChatMessages.Models;
+
+public record ChatMessageCollectionQueryResponse(
+	ChatQueryResponse? Chat,
+	UserQueryResponse? Sender,
+	ICollection<ChatMessageQueryResponse> ChatMessages,
+	int Page,
+	int PageSize,
+	long TotalCount,
+	bool HasNextPage,
+	bool HasPreviousPage) : ICollectionQueryResponse;

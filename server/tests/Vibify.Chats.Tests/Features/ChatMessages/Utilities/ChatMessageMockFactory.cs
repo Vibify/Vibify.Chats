@@ -1,0 +1,25 @@
+using Vibify.Chats.Domain.Features.ChatMessages.Abstractions;
+using Vibify.Chats.Domain.Features.ChatMessages.Helpers;
+using Vibify.Chats.Tests.Features.ChatMessages.Extensions;
+using Vibify.Common.Domain.Features.ValueObjects.Models;
+
+namespace Vibify.Chats.Tests.Features.ChatMessages.Utilities;
+
+public static class ChatMessageMockFactory
+{
+	public static IChatMessageIncludeBuilderFactory CreateIncludeBuilderFactory()
+	{
+		return new ChatMessageIncludeBuilderFactory(new ChatMessageIncludeDescriptorFactory());
+	}
+
+	public static IChatMessageSummarizer CreateSummarizer()
+	{
+		var summarizer = Mocker.Mock<IChatMessageSummarizer>();
+
+		summarizer
+			.SummarizeAsync(Matcher.Any<ChatMessage>(), Matcher.Any<CancellationToken>())
+			.ReturnsTaskResponse<Summary, ChatMessage>(chatMessage => new(chatMessage.GetSummary()));
+
+		return summarizer;
+	}
+}

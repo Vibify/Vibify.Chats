@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\Vibify.Common.Domain.Tests\Vibify.Common.Domain.Tests.csproj" />
+    <ProjectReference Include="..\Vibify.Chats.Tests\Vibify.Chats.Tests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Chats.Domain.Features.Users.Abstractions" />
+    <Using Include="Vibify.Chats.Domain.Features.Users.Models.Entities" />
+    <Using Include="Vibify.Chats.Domain.Features.Users.Models.Requests" />
+    <Using Include="Vibify.Chats.Domain.Features.Users.Models.ValueObjects" />
+    <Using Include="Vibify.Chats.Domain.Tests.Features.Users.Assertions" />
+    <Using Include="Vibify.Chats.Domain.Tests.Features.Users.Utilities" />
+    <Using Include="Vibify.Chats.Tests.Features.Users.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="Chats">
+    <Using Include="Vibify.Chats.Domain.Features.Chats.Abstractions" />
+    <Using Include="Vibify.Chats.Domain.Features.Chats.Models.Entities" />
+    <Using Include="Vibify.Chats.Domain.Features.Chats.Models.Requests" />
+    <Using Include="Vibify.Chats.Domain.Features.Chats.Models.Responses" />
+    <Using Include="Vibify.Chats.Domain.Features.Chats.Models.ValueObjects" />
+    <Using Include="Vibify.Chats.Domain.Tests.Features.Chats.Utilities" />
+    <Using Include="Vibify.Chats.Tests.Features.Chats.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="ChatMessages">
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Abstractions" />
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Models.Entities" />
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Models.Requests" />
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Models.ValueObjects" />
+    <Using Include="Vibify.Chats.Tests.Features.ChatMessages.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="ChatMessageImages">
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessageImages.Models.Entities" />
+  </ItemGroup>
+
+</Project>

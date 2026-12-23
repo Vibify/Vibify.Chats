@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\Vibify.Common.Application\Vibify.Common.Application.csproj" />
+    <ProjectReference Include="..\Vibify.Chats.Domain\Vibify.Chats.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Chats.Application.Features.Users.Extensions" />
+    <Using Include="Vibify.Chats.Application.Features.Users.Models" />
+  </ItemGroup>
+
+  <ItemGroup Label="Chats">
+    <Using Include="Vibify.Chats.Application.Features.Chats.Models" />
+    <Using Include="Vibify.Chats.Domain.Features.Chats.Models.Requests" />
+  </ItemGroup>
+
+  <ItemGroup Label="ChatMessages">
+    <Using Include="Vibify.Chats.Application.Features.ChatMessages.Extensions" />
+    <Using Include="Vibify.Chats.Application.Features.ChatMessages.Models" />
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Abstractions" />
+    <Using Include="Vibify.Chats.Domain.Features.ChatMessages.Models.Requests" />
+  </ItemGroup>
+
+  <ItemGroup Label="ChatMessageImages">
+    <Using Include="Vibify.Chats.Application.Features.ChatMessageImages.Extensions" />
+  </ItemGroup>
+
+</Project>

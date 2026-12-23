@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\src\Services\Chats\Vibify.Chats.Infrastructure\Vibify.Chats.Infrastructure.csproj" />
+    <ProjectReference Include="..\Vibify.Chats.Infrastructure.Tests\Vibify.Chats.Infrastructure.Tests.csproj" />
+  </ItemGroup>
+
+</Project>
