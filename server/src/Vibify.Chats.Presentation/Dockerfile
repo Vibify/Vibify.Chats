@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 FROM mcr.microsoft.com/dotnet/aspnet:11.0-alpine AS base
 USER $APP_UID
 WORKDIR /app
@@ -10,25 +11,20 @@ COPY ["Directory.Packages.props", "."]
 COPY ["Directory.Build.props", "."]
 COPY ["Directory.Build.*.props", "./"]
 COPY ["Directory.Build.targets", "."]
-COPY ["src/Services/Chats/Vibify.Chats.Presentation/Vibify.Chats.Presentation.csproj", "src/Services/Chats/Vibify.Chats.Presentation/"]
-COPY ["src/Common/Vibify.Common.Presentation/Vibify.Common.Presentation.csproj", "src/Common/Vibify.Common.Presentation/"]
-COPY ["src/Common/Vibify.Common.Application/Vibify.Common.Application.csproj", "src/Common/Vibify.Common.Application/"]
-COPY ["src/Common/Vibify.Common.Domain/Vibify.Common.Domain.csproj", "src/Common/Vibify.Common.Domain/"]
-COPY ["src/Common/Vibify.Common.Events/Vibify.Common.Events.csproj", "src/Common/Vibify.Common.Events/"]
-COPY ["src/Common/Vibify.Common.Infrastructure/Vibify.Common.Infrastructure.csproj", "src/Common/Vibify.Common.Infrastructure/"]
-COPY ["src/Services/Chats/Vibify.Chats.Application/Vibify.Chats.Application.csproj", "src/Services/Chats/Vibify.Chats.Application/"]
-COPY ["src/Services/Chats/Vibify.Chats.Domain/Vibify.Chats.Domain.csproj", "src/Services/Chats/Vibify.Chats.Domain/"]
-COPY ["src/Services/Chats/Vibify.Chats.Events/Vibify.Chats.Events.csproj", "src/Services/Chats/Vibify.Chats.Events/"]
-COPY ["src/Services/Identity/Vibify.Identity.Events/Vibify.Identity.Events.csproj", "src/Services/Identity/Vibify.Identity.Events/"]
-COPY ["src/Services/Chats/Vibify.Chats.Infrastructure/Vibify.Chats.Infrastructure.csproj", "src/Services/Chats/Vibify.Chats.Infrastructure/"]
-RUN dotnet restore "./src/Services/Chats/Vibify.Chats.Presentation/Vibify.Chats.Presentation.csproj"
+COPY ["nuget.config", "."]
+COPY ["src/Vibify.Chats.Presentation/Vibify.Chats.Presentation.csproj", "src/Vibify.Chats.Presentation/"]
+COPY ["src/Vibify.Chats.Application/Vibify.Chats.Application.csproj", "src/Vibify.Chats.Application/"]
+COPY ["src/Vibify.Chats.Domain/Vibify.Chats.Domain.csproj", "src/Vibify.Chats.Domain/"]
+COPY ["src/Vibify.Chats.Events/Vibify.Chats.Events.csproj", "src/Vibify.Chats.Events/"]
+COPY ["src/Vibify.Chats.Infrastructure/Vibify.Chats.Infrastructure.csproj", "src/Vibify.Chats.Infrastructure/"]
+RUN --mount=type=secret,id=vibify_packages_token,env=VIBIFY_PACKAGES_TOKEN dotnet restore "./src/Vibify.Chats.Presentation/Vibify.Chats.Presentation.csproj"
 COPY . .
-WORKDIR "/src/src/Services/Chats/Vibify.Chats.Presentation"
-RUN dotnet build "./Vibify.Chats.Presentation.csproj" -c $BUILD_CONFIGURATION -o /app/build
+WORKDIR "/src/src/Vibify.Chats.Presentation"
+RUN dotnet build "./Vibify.Chats.Presentation.csproj" -c $BUILD_CONFIGURATION --no-restore -o /app/build
 
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./Vibify.Chats.Presentation.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./Vibify.Chats.Presentation.csproj" -c $BUILD_CONFIGURATION --no-restore -o /app/publish /p:UseAppHost=false
 
 FROM base AS final
 WORKDIR /app
