@@ -21,7 +21,7 @@ export VIBIFY_PACKAGES_TOKEN=<token>            # Linux and macOS
 docker compose up --build
 ```
 
-This builds Chats from source and starts one each of MongoDB, Redis, Kafka and Kafka Connect, plus the published Identity service so that users exist. No configuration is needed; copy `.env.example` to `.env` to enable emails, images and AI features.
+This builds Chats from source and starts one each of MongoDB, Redis, Kafka and Kafka Connect, plus the published Identity service so that users exist. It starts without configuration, but messages can only be sent with an Anthropic key. Copy `.env.example` to `.env` and fill it in to enable AI, images and emails.
 
 | Endpoint | Address |
 |---|---|
